@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Maureen 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    color: white;
+  }
+
+  h1 {
+    margin-top: 70px;
+    font-size: 32px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: white;
+    color: #ff4d6d;
+    position: absolute;
+  }
+
+  #msg {
+    display: none;
+    font-size: 28px;
+    margin-top: 30px;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Hey Maureen 💖</h1>
+<p>I have something special for you 🥺</p>
+
+<h1>Will you be my girlfriend? 💘</h1>
+
+<button id="yes" onclick="sayYes()">Yes 💕</button>
+<button id="no" onmouseover="runAway()">No 😅</button>
+
+<div id="msg">
+  Aww Maureen 🥹💖<br>
+  You just made me the happiest person ever 💍💖
+</div>
+
+<!-- 🎵 Music (starts only on YES) -->
+<audio id="music" loop>
+  <source src="breathless.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎉 Confetti canvas -->
+<canvas id="confetti"></canvas>
+
+<script>
+function sayYes() {
+  document.getElementById("msg").style.display = "block";
+
+  // start music 🎵
+  document.getElementById("music").play();
+
+  // start confetti 🎉
+  startConfetti();
+}
+
+function runAway() {
+  let btn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 50);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+/* 🎉 SIMPLE CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti() {
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 6 + 2,
+      d: Math.random() * 10
+    });
+  }
+  drawConfetti();
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#fff";
+
+  pieces.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.y += p.d;
+    if (p.y > canvas.height) p.y = 0;
+  });
+
+  requestAnimationFrame(drawConfetti);
+}
+</script>
+
+</body>
+</html>
